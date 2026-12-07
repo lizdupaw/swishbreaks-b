@@ -683,3 +683,10 @@ body:not(#_) .bhero__ctas .bbtn--inkline:is(:hover, :focus-visible) { background
   body:not(#_) .bch__row:not(:has(.bch__live:not([hidden]))) { grid-template-areas: "thumb name" "thumb plat"; }
   body:not(#_) .bch__row { align-items: center; }
 }
+/* footer legal links + non-affiliation disclaimer */
+.bfoot__legal { display: flex; flex-wrap: wrap; gap: 10px calc(36 * var(--u)); }
+.bfoot__legal a { color: #8d8d95; text-decoration: none; transition: color .2s; }
+.bfoot__legal a:hover, .bfoot__legal a:focus-visible { color: #fff; }
+.bfoot__disclaimer { margin-top: 0; padding-top: 0; padding-bottom: calc(40 * var(--u)); font-size: max(11px, calc(13 * var(--u))); line-height: 1.6; color: rgba(255, 255, 255, .45); }
+.bfoot__disclaimer.bfoot__in { display: block; }
+@media (max-width: 900px) { .bfoot__legal { gap: 10px 18px; } .bfoot__disclaimer { padding-bottom: 32px; } }
