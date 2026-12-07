@@ -652,3 +652,8 @@ body:not(#_) .bhero__ctas .bbtn--inkline:is(:hover, :focus-visible) { background
 .bhero__logo:hover .logo-top { animation: bLogoTop .7s cubic-bezier(.45, 0, .2, 1); }
 .bhero__logo:hover .logo-bot { animation: bLogoBot .7s cubic-bezier(.45, 0, .2, 1); }
 @media (min-width: 901px) { .bhero__logo { z-index: 3; } }
+/* phone: more breathing room around "Rip a new pack" in Ready to Rip */
+@media (max-width: 900px) {
+  body:not(#_) .bclose__stage > .bfaq__art .fan__rip { top: calc(100% - 4px); }
+  body:not(#_) .bclose__stage { gap: 92px; padding-top: 72px; }
+}
