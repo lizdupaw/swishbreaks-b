@@ -690,3 +690,7 @@ body:not(#_) .bhero__ctas .bbtn--inkline:is(:hover, :focus-visible) { background
 .bfoot__disclaimer { margin-top: 0; padding-top: 0; padding-bottom: calc(40 * var(--u)); font-size: max(11px, calc(13 * var(--u))); line-height: 1.6; color: rgba(255, 255, 255, .45); }
 .bfoot__disclaimer.bfoot__in { display: block; }
 @media (max-width: 900px) { .bfoot__legal { gap: 10px 18px; } .bfoot__disclaimer { padding-bottom: 32px; } }
+
+/* First Break: button to Breaks 101 */
+.bfaq__cta { display: inline-flex; margin-top: calc(32 * var(--u)); }
+@media (max-width: 900px) { .bfaq__cta { margin-top: 20px; } }
