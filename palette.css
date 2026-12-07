@@ -1,0 +1,9 @@
+/* Two background colours only: black (--ink #0a0a0c) and one lighter grey (--char #1a1a1a).
+   Anything that used an in-between shade is snapped to one of the two. */
+body:not(#_) .bfaq { background: var(--char); }
+body:not(#_) .bfoot__loop { background: var(--char); }
+body:not(#_) .bcard__tile { background: var(--char); border-color: transparent; }
+body:not(#_) .bcard__chip { background: linear-gradient(var(--ink), var(--ink)) padding-box, linear-gradient(90deg, #02f0f8, #0182fd) border-box; }
+body:not(#_) .bfoot__field { background: var(--ink); }
+body:not(#_) .pulls-pop__close { background: var(--ink); }
+body:not(#_) .pulls-pop__close:is(:hover, :focus-visible) { background: var(--cyan); color: var(--ink); }

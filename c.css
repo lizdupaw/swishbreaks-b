@@ -1,0 +1,12 @@
+/* Option C: closer uses the "Break now. Brag later." card, which slides in from the left */
+.bclose__media--card { width: calc(524 * var(--u)); height: calc(661.12 * var(--u)); top: calc(89.73 * var(--u)); }
+.bclose__card { display: block; width: 100%; height: 100%; object-fit: contain; transition: clip-path 1.1s var(--ease-out), translate 1.1s var(--ease-out), scale .5s var(--ease-out); }
+.js .bclose__media--card .bclose__card { clip-path: inset(0 100% 0 0); translate: calc(-80 * var(--u)) 0; }
+.js .bclose__media--card.is-in .bclose__card { clip-path: inset(0 0 0 0); translate: 0 0; }
+.bclose__media--card:hover .bclose__card { scale: 1.02; }
+@media (prefers-reduced-motion: reduce) {
+  .js .bclose__media--card .bclose__card { clip-path: none; translate: none; transition: none; }
+}
+@media (max-width: 900px) {
+  .bclose__media--card { width: 100%; height: auto; aspect-ratio: 524 / 661; max-width: 300px; margin-right: 0; }
+}

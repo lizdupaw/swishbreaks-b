@@ -1,0 +1,211 @@
+/* Option B footer (new): sign-up card with the electric-blue fade, four tidy columns,
+   a giant SWISH BREAKS wordmark that fades out, and a slim bottom bar.
+   The previous footer is saved in old-footer.html. */
+.bfoot { --u: clamp(.75px, calc(100vw / 2240), 1px); position: relative; overflow: hidden; background: var(--ink); color: #fff; padding-top: calc(120 * var(--u)); }
+.bfoot__in { width: calc(2040 * var(--u)); margin-inline: auto; }
+
+/* sign-up card */
+.bfoot__loop {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(80 * var(--u)); align-items: center;
+  padding: calc(80 * var(--u)) calc(90 * var(--u));
+  border-radius: calc(32 * var(--u)); background: #111114; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.bfoot__loop::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 140% at 100% 120%, rgba(1, 130, 253, .55) 0%, rgba(1, 130, 253, .18) 35%, rgba(1, 130, 253, 0) 60%); }
+.bfoot__kick { margin: 0; font-weight: 700; font-size: max(11px, calc(14 * var(--u))); letter-spacing: .18em; color: var(--lime); }
+.bfoot__title { margin: calc(14 * var(--u)) 0 0; font-family: var(--f-display); font-weight: 900; font-size: max(34px, calc(84 * var(--u))); line-height: .95; letter-spacing: -.01em; }
+.bfoot__sub { margin: calc(18 * var(--u)) 0 0; font-size: max(14px, calc(19 * var(--u))); line-height: 1.55; color: #b9b9c1; max-width: 30em; }
+.bfoot__field { display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 999px; background: rgba(10, 10, 12, .7); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); transition: box-shadow .25s; }
+.bfoot__field:focus-within { box-shadow: inset 0 0 0 1.5px var(--cyan); }
+.bfoot__field input { flex: 1; min-width: 0; height: max(44px, calc(56 * var(--u))); padding: 0 max(16px, calc(26 * var(--u))); border: 0; background: none; color: #fff; font: inherit; font-size: max(14px, calc(17 * var(--u))); outline: none; }
+.bfoot__field input::placeholder { color: rgba(255, 255, 255, .5); }
+.bfoot__field input[aria-invalid="true"] { color: #ff8a98; }
+.bfoot__field .btn { flex: none; }
+.bfoot__note { margin: 12px 0 0 max(16px, calc(26 * var(--u))); min-height: 1.4em; font-size: max(13px, calc(15 * var(--u))); color: #b9b9c1; }
+
+/* columns */
+.bfoot__grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: calc(60 * var(--u)); padding: calc(110 * var(--u)) calc(10 * var(--u)) 0; }
+.bfoot__logo { width: max(54px, calc(76 * var(--u))); height: auto; }
+.bfoot__brand p { margin: calc(26 * var(--u)) 0 0; max-width: 22em; font-size: max(14px, calc(18 * var(--u))); line-height: 1.55; color: #b9b9c1; }
+.bfoot__icons { display: flex; flex-wrap: wrap; gap: max(8px, calc(12 * var(--u))); margin-top: calc(30 * var(--u)); }
+.bfoot__icon { display: grid; place-items: center; width: max(40px, calc(52 * var(--u))); height: max(40px, calc(52 * var(--u))); border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); color: #fff; transition: color .25s, background-color .25s, border-color .25s, transform .35s var(--ease-spring); }
+.bfoot__icon b { font-family: var(--f-display); font-weight: 900; font-size: max(13px, calc(17 * var(--u))); line-height: 1; }
+.bfoot__icon svg { width: 44%; height: 44%; }
+.bfoot__icon:hover, .bfoot__icon:focus-visible { color: #0a0a0c; background: var(--cyan); border-color: var(--cyan); transform: translateY(-2px); }
+.bfoot__label { margin: calc(8 * var(--u)) 0 calc(26 * var(--u)); font-weight: 600; font-size: max(11px, calc(14 * var(--u))); letter-spacing: .16em; text-transform: uppercase; color: #8d8d95; }
+.bfoot__col ul { display: grid; gap: max(12px, calc(18 * var(--u))); margin: 0; padding: 0; list-style: none; font-size: max(15px, calc(19 * var(--u))); font-weight: 500; line-height: 1.4; }
+.bfoot__col a { color: #fff; text-decoration: none; transition: color .2s; }
+.bfoot__col a span { color: var(--cyan); font-size: .85em; }
+.bfoot__col a:hover, .bfoot__col a:focus-visible { color: var(--cyan); }
+.bfoot__muted { color: #8d8d95; font-size: .85em; }
+.bfoot a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 2px; }
+
+/* giant wordmark, fading out into the page bottom */
+.bfoot__word {
+  margin: calc(80 * var(--u)) 0 calc(-60 * var(--u)); text-align: center; white-space: nowrap; pointer-events: none; user-select: none;
+  font-family: var(--f-display); font-weight: 900; font-size: 13.4vw; line-height: .9; letter-spacing: -.02em;
+  background: linear-gradient(180deg, #02f0f8 0%, #0182fd 45%, rgba(1, 130, 253, 0) 92%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .9;
+}
+
+/* bottom bar */
+.bfoot__bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px calc(40 * var(--u)); padding: calc(26 * var(--u)) calc(10 * var(--u)) calc(34 * var(--u)); border-top: 1px solid rgba(255, 255, 255, .1); font-size: max(12px, calc(14 * var(--u))); letter-spacing: .06em; color: #8d8d95; }
+.bfoot__bar > span { margin-right: auto; }
+.bfoot__bar a { color: #8d8d95; text-decoration: none; transition: color .2s; }
+.bfoot__bar a:hover, .bfoot__bar a:focus-visible { color: #fff; }
+.bfoot__top span { display: inline-block; margin-left: .3em; color: var(--cyan); transition: transform .3s var(--ease-spring); }
+.bfoot__top:hover span { transform: translateY(-3px); }
+
+@media (max-width: 900px) {
+  .bfoot { padding-top: 56px; }
+  .bfoot__in { width: auto; margin-inline: 20px; }
+  .bfoot__loop { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 32px 22px; border-radius: 22px; }
+  .bfoot__field { flex-wrap: wrap; border-radius: 26px; }
+  .bfoot__field input { flex: 1 1 100%; }
+  .bfoot__field .btn { flex: 1 1 100%; }
+  .bfoot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; padding: 48px 2px 0; }
+  .bfoot__brand { grid-column: 1 / -1; }
+  .bfoot__col:last-child { grid-column: 1 / -1; }
+  .bfoot__word { margin-top: 44px; font-size: 14.2vw; }
+  .bfoot__bar { padding: 18px 2px 28px; gap: 10px 20px; }
+  .bfoot__bar > span { flex-basis: 100%; }
+  .bfoot__top { margin-left: auto; }
+}
+
+/* fixes: true page width, plain stacking in each column, wordmark sized to fit edge to edge */
+.bfoot__in { width: min(2040px, 91.07vw); }
+.bfoot__brand { display: block; }
+.bfoot__col { display: block; }
+.bfoot__word { font-size: 8.75vw; margin: calc(90 * var(--u)) 0 0; line-height: .8; height: .62em; overflow: hidden;
+  background: linear-gradient(180deg, #02f0f8 0%, #0182fd 50%, rgba(1, 130, 253, 0) 100%); -webkit-background-clip: text; background-clip: text; }
+.bfoot__bar { margin-top: 0; }
+@media (max-width: 900px) {
+  .bfoot__in { width: auto; }
+  .bfoot__word { font-size: 9.4vw; margin-top: 40px; }
+}
+
+/* sign-up: plain full-width grey band (no card, glow or outline) */
+.bfoot { padding-top: 0; }
+.bfoot__loop { border-radius: 0; box-shadow: 0 0 0 100vmax #1a1a1c; clip-path: inset(0 -100vmax); background: #1a1a1c; padding: calc(90 * var(--u)) 0; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.bfoot__loop::before { display: none; }
+.bfoot__title { margin-top: 0; white-space: nowrap; }
+.bfoot__field { background: #0a0a0c; }
+.bfoot__grid { padding-bottom: calc(20 * var(--u)); }
+@media (max-width: 900px) {
+  .bfoot__loop { padding: 44px 0; }
+  .bfoot__title { white-space: normal; }
+}
+.bfoot__title { font-size: max(30px, calc(64 * var(--u))); }
+.bfoot__loop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+@media (max-width: 900px) {
+  .bfoot__loop { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .bfoot__title { font-size: clamp(30px, 9vw, 40px); }
+}
+
+/* sign-up: grey card with rounded corners (still no glow or outline) */
+.bfoot { padding-top: calc(120 * var(--u)); }
+.bfoot__loop { box-shadow: none; clip-path: none; background: #1a1a1c; border-radius: calc(32 * var(--u)); padding: calc(80 * var(--u)) calc(90 * var(--u)); }
+@media (max-width: 900px) {
+  .bfoot { padding-top: 56px; }
+  .bfoot__loop { border-radius: 22px; padding: 32px 22px; }
+}
+@media (min-width: 901px) { .bfoot__title { font-size: calc(54 * var(--u)); } .bfoot__loop { gap: calc(100 * var(--u)); } }
+
+/* layout v2: logo + big link row, then one slim row (watch live · support · icons), then the bar */
+.bfoot__mid { display: flex; justify-content: space-between; align-items: flex-end; gap: calc(60 * var(--u)); padding: calc(110 * var(--u)) calc(10 * var(--u)) calc(60 * var(--u)); }
+.bfoot__mid .bfoot__brand p { margin-top: calc(22 * var(--u)); }
+.bfoot__links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: calc(16 * var(--u)) calc(56 * var(--u)); }
+.bfoot__links a { font-family: var(--f-display); font-weight: 900; font-size: max(18px, calc(30 * var(--u))); letter-spacing: .01em; text-transform: uppercase; color: #fff; text-decoration: none; transition: color .2s; }
+.bfoot__links a:hover, .bfoot__links a:focus-visible { color: var(--cyan); }
+.bfoot__row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px calc(70 * var(--u)); padding: calc(34 * var(--u)) calc(10 * var(--u)); border-top: 1px solid rgba(255, 255, 255, .1); font-size: max(14px, calc(17 * var(--u))); }
+.bfoot__row p { margin: 0; }
+.bfoot__row a { color: #fff; text-decoration: none; transition: color .2s; }
+.bfoot__row a:hover, .bfoot__row a:focus-visible { color: var(--cyan); }
+.bfoot__watch a + a::before { content: "·"; margin: 0 .6em; color: #5c5c64; }
+.bfoot__watch .bfoot__muted, .bfoot__mail .bfoot__muted { margin-right: .5em; font-size: 1em; }
+.bfoot__row .bfoot__icons { margin: 0 0 0 auto; }
+.bfoot__bar { margin-top: 0; }
+@media (max-width: 900px) {
+  .bfoot__mid { flex-direction: column; align-items: flex-start; padding: 44px 2px 32px; gap: 28px; }
+  .bfoot__links { justify-content: flex-start; gap: 14px 24px; }
+  .bfoot__row { flex-direction: column; align-items: flex-start; padding: 24px 2px; gap: 16px; }
+  .bfoot__row .bfoot__icons { margin: 4px 0 0; }
+}
+@media (min-width: 901px) { .bfoot__links { flex-wrap: nowrap; gap: calc(48 * var(--u)); } .bfoot__links a { font-size: max(15px, calc(24 * var(--u))); white-space: nowrap; } }
+@media (max-width: 900px) { .bfoot__links { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; width: 100%; } .bfoot__links a { font-size: 17px; } }
+
+/* ===== layout v3: bento grid of grey rounded cards =====
+   [ sign-up (tall) ][ explore (tall, big links) ][ watch live ]
+                                                  [ say hi     ]
+   then a slim bar with the logo. Previous layouts saved in old-footer.html / footer-v2.html. */
+.bfoot--bento { padding-top: calc(120 * var(--u)); }
+.bento { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .9fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: max(12px, calc(20 * var(--u))); }
+.bento__card { min-width: 0; border-radius: calc(32 * var(--u)); background: var(--char); padding: calc(56 * var(--u)) calc(56 * var(--u)); }
+.bento__loop, .bento__nav { grid-row: 1 / 3; }
+.bento__loop { display: flex; flex-direction: column; }
+.bento .bfoot__title { margin: 0; font-size: max(34px, calc(84 * var(--u))); line-height: .92; white-space: normal; }
+.bento .bfoot__sub { margin-top: calc(22 * var(--u)); }
+.bento .bfoot__form { margin-top: auto; padding-top: calc(48 * var(--u)); display: grid; gap: 10px; }
+.bento .bfoot__form input { height: max(48px, calc(60 * var(--u))); padding: 0 max(18px, calc(26 * var(--u))); border-radius: 999px; border: 1px solid transparent; background: var(--ink); color: #fff; font: inherit; font-size: max(14px, calc(17 * var(--u))); outline: none; }
+.bento .bfoot__form input:focus { border-color: var(--cyan); }
+.bento .bfoot__form input[aria-invalid="true"] { border-color: #ff5a6e; }
+.bento .bfoot__form .btn { width: 100%; height: max(48px, calc(60 * var(--u))); }
+.bento .bfoot__note { margin: 2px 0 0 4px; }
+.bento .bfoot__label { margin: 0 0 calc(26 * var(--u)); }
+.bento__nav { display: flex; flex-direction: column; align-items: flex-start; gap: calc(14 * var(--u)); }
+.bento__nav a { font-family: var(--f-display); font-weight: 900; font-size: max(22px, calc(44 * var(--u))); line-height: 1.1; text-transform: uppercase; color: #fff; text-decoration: none; transition: color .2s, transform .35s var(--ease-spring); }
+.bento__nav a:hover, .bento__nav a:focus-visible { color: var(--cyan); transform: translateX(6px); }
+.bento__watch { display: flex; flex-direction: column; gap: max(8px, calc(12 * var(--u))); }
+.bfoot__plat { display: flex; align-items: center; gap: max(12px, calc(18 * var(--u))); padding: max(10px, calc(14 * var(--u))); border-radius: max(14px, calc(20 * var(--u))); background: var(--ink); color: #fff; text-decoration: none; transition: transform .35s var(--ease-spring); }
+.bfoot__plat-ico { display: grid; place-items: center; flex: none; width: max(40px, calc(52 * var(--u))); height: max(40px, calc(52 * var(--u))); border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); transition: color .25s, background-color .25s, border-color .25s; }
+.bfoot__plat-ico b { font-family: var(--f-display); font-weight: 900; font-size: max(13px, calc(17 * var(--u))); }
+.bfoot__plat-ico svg { width: 44%; height: 44%; }
+.bfoot__plat-txt { display: grid; gap: 2px; min-width: 0; }
+.bfoot__plat-txt b { font-weight: 600; font-size: max(15px, calc(19 * var(--u))); }
+.bfoot__plat-txt small { font-size: max(12px, calc(14 * var(--u))); color: #8d8d95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bfoot__plat i { margin-left: auto; font-style: normal; color: var(--cyan); padding-right: 6px; }
+.bfoot__plat:hover { transform: translateY(-2px); }
+.bfoot__plat:hover .bfoot__plat-ico, .bfoot__plat:focus-visible .bfoot__plat-ico { color: var(--ink); background: var(--cyan); border-color: var(--cyan); }
+.bento__contact { display: flex; flex-direction: column; }
+.bento__mail { font-weight: 600; font-size: max(16px, calc(22 * var(--u))); color: #fff; text-decoration: none; word-break: break-all; transition: color .2s; }
+.bento__mail:hover, .bento__mail:focus-visible { color: var(--cyan); }
+.bento__contact .bfoot__icons { margin-top: auto; padding-top: calc(30 * var(--u)); }
+.bfoot--bento .bfoot__bar { margin-top: calc(30 * var(--u)); border-top: 0; gap: 12px calc(36 * var(--u)); }
+.bfoot--bento .bfoot__bar .bfoot__logo { width: max(34px, calc(44 * var(--u))); }
+.bfoot--bento .bfoot__bar > span { margin-right: auto; }
+@media (max-width: 900px) {
+  .bfoot--bento { padding-top: 56px; }
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .bento__loop, .bento__nav { grid-row: auto; }
+  .bento__card { border-radius: 22px; padding: 28px 22px; }
+  .bento .bfoot__form { padding-top: 24px; }
+  .bento__nav { gap: 8px; }
+  .bfoot--bento .bfoot__bar > span { flex-basis: auto; flex: 1 1 60%; }
+}
+.bfoot__plat { padding: max(14px, calc(20 * var(--u))) max(16px, calc(24 * var(--u))); }
+@media (min-width: 901px) { .bento .bfoot__title { font-size: calc(76 * var(--u)); } }
+@media (max-width: 900px) { .bento .bfoot__title { font-size: clamp(32px, 10vw, 44px); } }
+
+/* bento v3.1: sign-up runs across the top, then three equal cards — no tall cards with empty space */
+@media (min-width: 901px) {
+  .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; }
+  .bento__loop { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: calc(100 * var(--u)); align-items: center; padding: calc(64 * var(--u)) calc(72 * var(--u)); }
+  .bento__loop .bfoot__title { grid-column: 1; font-size: calc(60 * var(--u)); white-space: nowrap; }
+  .bento__loop .bfoot__sub { grid-column: 1; margin-top: calc(14 * var(--u)); max-width: none; white-space: nowrap; }
+  .bento__loop .bfoot__form { grid-column: 2; grid-row: 1 / 3; margin: 0; padding: 0; grid-template-columns: minmax(0, 1fr) auto; }
+  .bento__loop .bfoot__form .btn { width: auto; }
+  .bento__loop .bfoot__note { grid-column: 1 / -1; }
+  .bento__nav, .bento__watch, .bento__contact { grid-row: 2; }
+  .bento__nav { gap: calc(10 * var(--u)); }
+  .bento__nav a { font-size: calc(38 * var(--u)); }
+}
+.bento__logo { width: max(48px, calc(68 * var(--u))); height: auto; }
+.bento__tag { margin: calc(18 * var(--u)) 0 0; max-width: 20em; font-size: max(14px, calc(17 * var(--u))); line-height: 1.55; color: #b9b9c1; }
+.bento__contact .bento__hi { margin-top: auto; padding-top: calc(36 * var(--u)); }
+.bento__contact .bfoot__icons { margin-top: calc(20 * var(--u)); padding-top: 0; }
+
+/* Explore links step back: regular text links, so "Stay in the Loop" leads */
+body:not(#_) .bento__nav a { font-family: var(--f-body); font-weight: 500; font-size: max(16px, calc(21 * var(--u))); line-height: 1.3; text-transform: none; letter-spacing: 0; }
+body:not(#_) .bento__nav { gap: max(14px, calc(20 * var(--u))); }
+body:not(#_) .bento__nav a:hover, body:not(#_) .bento__nav a:focus-visible { transform: translateX(4px); }

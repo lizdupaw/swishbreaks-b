@@ -1,0 +1,33 @@
+/* Streamer bio popup: opens from "Read bio" on each crew card */
+.bio-pop { --u: clamp(.75px, calc(100vw / 2240), 1px); width: min(calc(1180 * var(--u)), calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1px solid rgba(255, 255, 255, .1); border-radius: calc(28 * var(--u)); background: var(--ink); color: #fff; overflow: hidden auto; box-shadow: 0 30px 90px rgba(0, 0, 0, .6); }
+.bio-pop::backdrop { background: rgba(5, 5, 8, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.bio-pop[open] { animation: popIn .45s var(--ease-out) both; }
+.bio-pop[open]::backdrop { animation: fadeIn .3s ease both; }
+.bio-pop__grid { display: grid; grid-template-columns: calc(420 * var(--u)) minmax(0, 1fr); min-height: calc(560 * var(--u)); }
+.bio-pop__card { position: relative; margin: calc(20 * var(--u)); border-radius: calc(20 * var(--u)); padding: calc(14 * var(--u)); background: linear-gradient(180deg, #02f0f8, #0182fd); display: flex; flex-direction: column; }
+.bio-pop__well { flex: 1; min-height: calc(380 * var(--u)); border-radius: calc(14 * var(--u)); background: #111827; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+.bio-pop__well img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.bio-pop__live { position: absolute; left: calc(30 * var(--u)); top: calc(30 * var(--u)); display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(10, 10, 12, .75); font-weight: 700; font-size: max(10px, calc(12 * var(--u))); letter-spacing: .12em; }
+.bio-pop__live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #f0353e; box-shadow: 0 0 0 0 rgba(240, 53, 62, .6); animation: pulse 1.8s infinite; }
+.bio-pop__body { padding: calc(56 * var(--u)) calc(56 * var(--u)) calc(48 * var(--u)) calc(24 * var(--u)); display: flex; flex-direction: column; gap: calc(26 * var(--u)); }
+.bio-pop__name { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: max(36px, calc(76 * var(--u))); line-height: .95; }
+.bio-pop__line { margin: calc(-14 * var(--u)) 0 0; font-weight: 500; font-size: max(14px, calc(18 * var(--u))); color: var(--grey); }
+.bio-pop__line b { color: var(--cyan); font-weight: 600; }
+.bio-pop__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: calc(12 * var(--u)); }
+.bio-pop__tile { padding: calc(16 * var(--u)) calc(18 * var(--u)); border: 1px solid rgba(255, 255, 255, .1); border-radius: calc(14 * var(--u)); background: rgba(255, 255, 255, .03); display: grid; gap: 4px; }
+.bio-pop__tile b { font-family: var(--b-cond); font-weight: 700; font-size: max(20px, calc(30 * var(--u))); line-height: 1.05; letter-spacing: .02em; }
+.bio-pop__tile small, .bio-pop__label { font-weight: 600; font-size: max(10px, calc(12 * var(--u))); letter-spacing: .14em; text-transform: uppercase; color: var(--lime); }
+.bio-pop__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.bio-pop__chips span { padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(2, 240, 248, .4); font-weight: 600; font-size: max(12px, calc(14 * var(--u))); }
+.bio-pop__pull { margin: 8px 0 0; font-family: var(--b-cond); font-weight: 700; font-size: max(20px, calc(28 * var(--u))); letter-spacing: .02em; }
+.bio-pop__bio { margin: 0; font-size: max(15px, calc(19 * var(--u))); line-height: 1.6; color: rgba(255, 255, 255, .82); text-wrap: pretty; }
+.bio-pop__x { position: absolute; right: 14px; top: 14px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .08); color: #fff; font-size: 20px; display: grid; place-items: center; transition: background .25s, transform .3s var(--ease-spring); }
+.bio-pop__x:hover { background: rgba(255, 255, 255, .16); transform: rotate(90deg); }
+.bcard__bio { cursor: pointer; background: none; border: 0; padding: 0; font: inherit; font-weight: 600; text-align: left; }
+@media (max-width: 760px) {
+  .bio-pop { border-radius: 20px; }
+  .bio-pop__grid { grid-template-columns: minmax(0, 1fr); }
+  .bio-pop__card { margin: 12px 12px 0; flex-direction: row; }
+  .bio-pop__well { min-height: 0; height: 240px; }
+  .bio-pop__body { padding: 22px 20px 26px; gap: 18px; }
+}

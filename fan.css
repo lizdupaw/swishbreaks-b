@@ -1,0 +1,36 @@
+/* FAQ card fan ported from Option A: deals out on scroll, spreads on hover, "Rip a new pack" swaps cards */
+.bfaq__art { left: calc(1150 * var(--u)); top: calc(170 * var(--u)); width: calc(1000 * var(--u)); height: calc(606.2 * var(--u)); }
+.fan { position: absolute; inset: 0; }
+.fan__card {
+  position: absolute; width: calc(272.78 * var(--u)); height: calc(379.709 * var(--u)); overflow: hidden;
+  -webkit-mask: url(assets/cfMask2.svg) 0 0 / 100% 100% no-repeat; mask: url(assets/cfMask2.svg) 0 0 / 100% 100% no-repeat;
+  transform: translate(var(--tx, 0), var(--ty, 0)) rotate(var(--rot)); transition: transform .7s var(--ease-spring);
+  box-shadow: 0 30px 60px rgba(0,0,0,.4);
+}
+.fan__card img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.fan__card--1 { left: calc(187.6 * var(--u)); top: calc(115.5 * var(--u)); --rot: -10deg; }
+.fan__card--2 { left: calc(369.3 * var(--u)); top: calc(98.5 * var(--u)); --rot: 0deg; }
+.fan__card--3 { left: calc(551.6 * var(--u)); top: calc(115.4 * var(--u)); --rot: 10deg; }
+.fan__card--3 img[src*="imgRectangle18"] { left: calc(-37.56 * var(--u)); top: calc(-26.55 * var(--u)); width: calc(347.9 * var(--u)); height: calc(432.8 * var(--u)); }
+.fan.is-stacked .fan__card { --tx: 0; --ty: 0; }
+.fan.is-stacked .fan__card--1 { --tx: calc(181.7 * var(--u)); --ty: calc(-17 * var(--u)); --rot: -3deg; }
+.fan.is-stacked .fan__card--3 { --tx: calc(-182.3 * var(--u)); --ty: calc(-17 * var(--u)); --rot: 3deg; }
+.cta__art:hover .fan__card--1 { --tx: calc(-46 * var(--u)); --ty: calc(10 * var(--u)); --rot: -17deg; }
+.cta__art:hover .fan__card--2 { --ty: calc(-26 * var(--u)); }
+.cta__art:hover .fan__card--3 { --tx: calc(46 * var(--u)); --ty: calc(10 * var(--u)); --rot: 17deg; }
+.fan__card:hover { --ty: calc(-48 * var(--u)) !important; z-index: 5; }
+.fan__rip { position: absolute; left: calc(505 * var(--u)); top: calc(540 * var(--u)); transform: translateX(-50%); z-index: 6; min-width: calc(246 * var(--u)); }
+.fan__rip:hover { transform: translateX(-50%) translateY(-3px); }
+.fan.is-ripping .fan__card img { opacity: 0; transition: opacity .2s; }
+.fan__card img { transition: opacity .35s .1s; }
+.fan__rip.fan__rip { min-width: 0; height: calc(52 * var(--u)); min-height: 42px; padding-inline: calc(28 * var(--u)); border: 0; background: rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font-size: calc(14 * var(--u)); letter-spacing: .1em; box-shadow: none; transition: transform .4s var(--ease-spring), background-color .25s; }
+.fan__rip.fan__rip::before { display: none; }
+.fan__rip span { display: inline-flex; align-items: center; gap: .6em; }
+.fan__rip span::before { content: '\21BB'; color: var(--lime); font-size: 1.4em; line-height: 1; letter-spacing: 0; transition: transform .5s var(--ease-out); }
+.fan__rip.fan__rip:hover, .fan__rip.fan__rip:focus-visible { background: rgba(255, 255, 255, .14); box-shadow: none; }
+.fan__rip:hover span::before, .fan__rip:focus-visible span::before { transform: rotate(180deg); }
+@media (max-width: 900px) {
+  .bfaq__art { position: relative; left: auto; top: auto; width: auto; --u: calc((min(100vw, 600px) - 40px) / 1000); height: calc(606.2 * var(--u)); margin: 0 0 0 calc(-6 * var(--u)); }
+  .fan__rip { min-width: 0; }
+  .fan__rip.fan__rip { height: 44px; font-size: 12px; padding-inline: 20px; }
+}

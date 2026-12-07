@@ -1,0 +1,86 @@
+/* ONE BUTTON SYSTEM for Option B — every button on the page uses one of these four.
+   1. Primary   (solid blue gradient pill)  — the main action in a section: Watch Live, Sign Me Up, Join Now
+   2. Secondary (white outline pill; fills white on hover) — everything else that's a button
+   3. Text link (cyan words + arrow) — Read bio, See All Channels
+   4. Round icon (outline circle; fills cyan on hover) — arrows, platform icons */
+
+/* shared pill shape */
+body:not(#_) :is(.bbtn, .btn, .chip-btn, .fan__rip, .live-pill, .sched__cta) {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  height: max(44px, calc(56 * var(--u))); min-height: 0; width: auto;
+  padding: 0 max(24px, calc(36 * var(--u)));
+  border-radius: 999px; border: 1.5px solid transparent; box-shadow: none;
+  font-family: var(--f-body, Poppins, system-ui, sans-serif); font-weight: 700; font-size: max(12px, calc(14 * var(--u))); letter-spacing: .1em; line-height: 1;
+  text-transform: uppercase; white-space: nowrap; cursor: pointer;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: transform .4s var(--ease-spring), background-color .25s, color .25s, border-color .25s, box-shadow .3s;
+}
+body:not(#_) :is(.bbtn, .btn)::before { display: none; }
+body:not(#_) .bbtn { min-width: max(180px, calc(260 * var(--u))); }
+body:not(#_) :is(.chip-btn, .fan__rip, .live-pill, .sched__cta) { min-width: 0; }
+body:not(#_) :is(.bbtn, .btn, .chip-btn, .live-pill, .sched__cta):hover { transform: translateY(-2px); }
+body:not(#_) .fan__rip.fan__rip:hover { transform: translateX(-50%) translateY(-2px); }
+body:not(#_) :is(.bbtn, .btn, .chip-btn, .live-pill, .sched__cta):active { transform: scale(.97); }
+body:not(#_) :is(.bbtn, .btn, .chip-btn, .fan__rip, .live-pill, .sched__cta):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* 2. secondary: white outline, fills white on hover */
+body:not(#_) :is(.bbtn--line, .bbtn--cyan, .btn--outline, .chip-btn, .fan__rip, .live-pill, .sched__cta) {
+  background: transparent; color: #fff; border-color: rgba(255, 255, 255, .85);
+}
+body:not(#_) :is(.bbtn--line, .bbtn--cyan, .btn--outline, .chip-btn, .fan__rip, .live-pill, .sched__cta):is(:hover, :focus-visible) {
+  background: #fff; color: #0a0a0c; border-color: #fff; box-shadow: none;
+}
+
+/* 1. primary: blue gradient, dark text, cyan glow on hover */
+body:not(#_) :is(.bbtn--grad, .btn--primary, .is-live .sched__cta) {
+  background: linear-gradient(90deg, #0182fd, #02f0f8); color: #0a0a0c; border-color: transparent;
+}
+body:not(#_) :is(.bbtn--grad, .btn--primary, .is-live .sched__cta):is(:hover, :focus-visible) {
+  background: linear-gradient(90deg, #0182fd, #02f0f8); color: #0a0a0c; border-color: transparent;
+  box-shadow: 0 8px 30px rgba(2, 240, 248, .35);
+}
+
+/* smaller sizes where space is tight (nav, schedule rows) — same look */
+body:not(#_) :is(.live-pill, .sched__cta) { height: max(38px, calc(46 * var(--u))); padding-inline: max(16px, calc(24 * var(--u))); }
+body:not(#_) .fan__rip.fan__rip { height: max(42px, calc(52 * var(--u))); }
+
+/* 3. text links: cyan words, arrow slides on hover */
+body:not(#_) :is(.bch__links .text-link, .bcard__bio) { color: var(--cyan); font-weight: 600; font-size: max(14px, calc(17 * var(--u))); letter-spacing: 0; text-transform: none; }
+body:not(#_) :is(.bch__links .text-link, .bcard__bio) span { color: var(--cyan); }
+body:not(#_) :is(.bch__links .text-link, .bcard__bio):hover { color: #fff; }
+
+/* 4. round icon buttons */
+body:not(#_) :is(.bcrew__arrow, .circle-btn) {
+  width: max(44px, calc(60 * var(--u))); height: max(44px, calc(60 * var(--u)));
+  border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); background: transparent; color: #fff;
+}
+body:not(#_) .circle-btn img { display: none; }
+body:not(#_) .circle-btn span { font-size: max(18px, calc(24 * var(--u))); }
+body:not(#_) :is(.bcrew__arrow, .circle-btn, .bch__plat .bch__icon):is(:hover, :focus-visible):not(:disabled) {
+  color: #0a0a0c; background: var(--cyan); border-color: var(--cyan); transform: none;
+}
+
+/* crew card footer: hairline divider + "Read bio" with the arrow in a round icon button */
+body:not(#_) .bcard__bio {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: max(12px, calc(18 * var(--u))); border-top: 1px solid rgba(255, 255, 255, .1);
+  color: #fff; font-size: max(14px, calc(17 * var(--u)));
+}
+body:not(#_) .bcard__bio span {
+  display: grid; place-items: center; flex: none;
+  width: max(36px, calc(48 * var(--u))); height: max(36px, calc(48 * var(--u)));
+  border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22);
+  color: #fff; font-size: max(16px, calc(20 * var(--u))); line-height: 1;
+  transition: color .25s, background-color .25s, border-color .25s, transform .35s var(--ease-spring);
+}
+body:not(#_) .bcard:hover .bcard__bio span, body:not(#_) .bcard__bio:focus-visible span, body:not(#_) .bcard.is-open .bcard__bio span {
+  color: #0a0a0c; background: var(--cyan); border-color: var(--cyan); transform: none;
+}
+body:not(#_) .bcard:hover .bcard__bio { color: #fff; }
+@media (min-width: 901px) { body:not(#_) .bcard__bio { bottom: calc(26 * var(--u)); } }
+@media (max-width: 900px) { body:not(#_) .bcard__bio { margin: 14px 0 0; } }
+
+/* primary fill: no border ring, so the gradient doesn't repeat at the rounded ends */
+body:not(#_) :is(.bbtn--grad, .btn--primary, .is-live .sched__cta) { border: 0; background-origin: border-box; background-repeat: no-repeat; }
+body:not(#_) .bcard .bcard__bio { color: #fff; }
+@media (max-width: 900px) { body:not(#_) .bcard .bcard__bio { width: 100%; } }
